@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orisa - Premium Creative Template</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /*=========================
+        GLOBAL STYLES
+        =========================*/
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /*=========================
+        HERO SECTION WRAPPER
+        =========================*/
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            /* Fallback gradient agar image load na ho */
+            background: linear-gradient(90deg, #080808 0%, #220204 25%, #50070b 50%, #ff3b0a 100%);
+        }
+
+        /* Dark overlay for text readability */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2;
+        }
+
+        /*=========================
+        NAVBAR & BRANDING
+        =========================*/
+        .navbar {
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            animation: navDown 1.2s ease forwards;
+        }
+
+        .logo {
+            color: white;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .logo:hover {
+            color: #ff3b0a;
+        }
+
+        /*=========================
+        GLASS MENU
+        =========================*/
+        .glass-menu {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 8px 25px;
+            border-radius: 50px;
+            animation: menuZoom 1.3s ease forwards;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            position: relative;
+            transition: .3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ff6b35 !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 16px;
+            bottom: 2px;
+            width: 0;
+            height: 2px;
+            background: #ff6b35;
+            transition: .4s;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: calc(100% - 32px);
+        }
+
+        .contact-btn {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 20px !important;
+            border-radius: 30px !important;
+            transition: .3s !important;
+        }
+
+        .contact-btn:hover {
+            background: #ff3b0a !important;
+            border-color: #ff3b0a !important;
+            color: white !important;
+        }
+
+        /*=========================
+        RIGHT ICONS
+        =========================*/
+        .right-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: white;
+            font-size: 20px;
+        }
+
+        .right-icons i {
+            cursor: pointer;
+            transition: .4s ease;
+        }
+
+        .right-icons i:hover {
+            transform: rotate(360deg) scale(1.2);
+            color: #ff6b35;
+        }
+
+        /*=========================
+        BACKGROUND HERO IMAGE
+        =========================*/
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background-image: url('hero.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /*=========================
+        HERO CONTENT
+        =========================*/
+        .hero-content {
+            position: absolute;
+            top: 70%;
+            left: 40%;
+            transform: translateY(-50%);
+            z-index: 100;
+            max-width: 650px;
+        }
+
+        .hero-subtitle {
+            color: #ff4b1f;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            animation: slideLeft 1s ease forwards;
+        }
+
+        .hero-title {
+            font-size: 75px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #ffffff;
+            animation: slideLeft 1.3s ease forwards;
+        }
+
+        .hero-text {
+            color: #d7d7d7;
+            font-size: 18px;
+            line-height: 28px;
+            margin-bottom: 35px;
+            animation: slideright 1.6s ease forwards;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ff3b0a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(255, 59, 10, 0.3);
+            transition: .4s ease;
+            animation: slideLeft 1.9s ease forwards;
+        }
+
+        .hero-btn:hover {
+            background: #fff;
+            color: #111;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+        }
+.lets-talk-btn {
+            position: absolute;
+            left: 8%;            
+            top: 55%;            
+            transform: translateY(-50%);
+            text-decoration: none;
+            color: #ffffff;
+            z-index: 10;
+            cursor: pointer;
+            display: inline-block;
+            border-radius: 50%;
+            box-shadow: 0 0 35px rgba(235, 69, 53, 0.5), 0 0 70px rgba(235, 69, 53, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lets-talk-btn:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 0 50px rgba(235, 69, 53, 0.8), 0 0 90px rgba(235, 69, 53, 0.4);
+        }
+
+        .flower-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            background: #0d0d0d; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
+            border-radius: 50%;
+            box-shadow: 
+                0 -30px 0 -8px #0d0d0d, 
+                0 30px 0 -8px #0d0d0d, 
+                -30px 0 0 -8px #0d0d0d, 
+                30px 0 0 -8px #0d0d0d,
+                -22px -22px 0 -8px #0d0d0d,
+                22px 22px 0 -8px #0d0d0d,
+                22px -22px 0 -8px #0d0d0d,
+                -22px 22px 0 -8px #0d0d0d;
+        }
+
+        .arrow-icon {
+            margin-bottom: 6px;
+            color: #ffffff;
+            transition: transform 0.3s ease;
+        }
+
+        .lets-talk-btn:hover .arrow-icon {
+            transform: translate(4px, -4px); 
+        }
+        /*=========================
+        ANIMATIONS
+        =========================*/
+        @keyframes navDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-80px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes menuZoom {
+            0% {
+                opacity: 0;
+                transform: scale(.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-80px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /*=========================
+        RESPONSIVENESS (MEDIA QUERIES)
+        =========================*/
+        @media (max-width: 991px) {
+            .glass-menu {
+                border-radius: 15px;
+                margin-top: 15px;
+                padding: 15px;
+            }
+            .nav-link::after {
+                display: none; /* Mobile par clean look ke liye line hide ki */
+            }
+            .right-icons {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            .hero-content {
+                left: 5%;
+                right: 5%;
+                max-width: 100%;
+                text-align: center;
+            }
+            .hero-title {
+                font-size: 50px;
+            }
+        }
+		/*=========================================
+  SOLUTIONS SECTION STYLING
+=========================================*/
+.solutions-section {
+    background-color: #ffffff; /* Image ke mutabik section white background hai */
+    color: #111111;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 100px 0;
+}
+
+.solutions-title {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.since-text {
+    font-size: 1rem;
+    text-decoration: underline;
+}
+
+/* Left Image Box Smooth Animations */
+.main-image-wrapper {
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    border-radius: 24px;
+    background-color: #f5f5f5;
+}
+
+.main-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+    opacity: 0;
+}
+
+.main-image-wrapper img.active-img {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* Zooming Animation on Click/Hover */
+.main-image-wrapper:hover img.active-img {
+    transform: scale(1.08); /* Thoda zoom dynamic effect */
+}
+
+.counter-num {
+    font-weight: 900;
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+    margin-bottom: 2px;
+}
+
+/* Right Items List Setup */
+.solutions-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.solution-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 0;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.item-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.item-number {
+    font-size: 1.5rem;
+    color: #b0b0b0;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.item-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #999999; /* Standard grey colour */
+    transition: all 0.3s ease;
+}
+
+/* Small Right Thumbnail Styling */
+.item-thumb {
+    width: 130px;
+    height: 80px;
+    border-radius: 12px;
+    overflow: hidden;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ACTIVE & HOVER STATES (Orange/Red Text and Full Opacity) */
+.solution-item:hover .item-text,
+.solution-item.active .item-text {
+    color: #ff3b0a; /* Highlight Active color */
+    transform: translateX(10px);
+}
+
+.solution-item:hover .item-number,
+.solution-item.active .item-number {
+    color: #111111;
+}
+
+.solution-item:hover .item-thumb,
+.solution-item.active .item-thumb {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* Responsiveness Setup */
+@media (max-width: 991px) {
+    .item-text { font-size: 2rem; }
+    .item-thumb { display: none; } /* Mobile par right tiny images hide */
+    .main-image-wrapper { height: 350px; }
+}
+/*=========================================
+  STICKY PORTFOLIO SECTION STYLING
+=========================================*/
+.portfolio-sticky-section {
+    background-color: #ffffff;
+    color: #111111;
+    padding: 120px 0;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* Left side sticky mechanics */
+.sticky-left-content {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 140px; /* Navbar ke safe gap ke mutabik spacing */
+    padding-right: 30px;
+    margin-bottom: 50px;
+}
+
+.portfolio-main-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: #111111;
+}
+
+.portfolio-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+/* View Latest Project Pill Button */
+.view-projects-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: #111111;
+    color: #ffffff;
+    padding: 6px 6px 6px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+.view-projects-btn:hover {
+    background: #ff3b0a;
+    color: #ffffff;
+}
+
+.btn-arrow {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 18px;
+    transition: transform 0.3s ease;
+}
+
+.view-projects-btn:hover .btn-arrow {
+    transform: rotate(-45deg);
+}
+
+/* Right Side Scrollable Cards Layout */
+.scrollable-right-content {
+    display: flex;
+    flex-direction: column;
+    gap: 80px; /* Har card ke beech ka spacing */
+}
+
+.portfolio-project-card {
+    width: 100%;
+}
+
+.project-img-box {
+    width: 100%;
+    height: 500px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #f7f7f7;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+}
+
+.project-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Hover over image zoom animation */
+.portfolio-project-card:hover .project-img-box img {
+    transform: scale(1.04);
+}
+
+/* Project Metadata & Tags */
+.project-info-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    margin-bottom: 8px;
+}
+
+.project-name {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #111111;
+}
+
+.project-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tag-badge {
+    border: 1px solid #e0e0e0;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #555555;
+    background: transparent;
+}
+
+.project-brief-text {
+    font-size: 1.1rem;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991px) {
+    .sticky-left-content {
+        position: relative;
+        top: 0;
+        padding-right: 0;
+    }
+    .portfolio-main-title {
+        font-size: 2.5rem;
+    }
+    .project-img-box {
+        height: 350px;
+    }
+    .project-info-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .scrollable-right-content {
+        gap: 50px;
+    }
+}
+/* =======================================================
+   PREMIUM CUSTOM STYLING FOR SECTIONS 1, 2 & 3
+======================================================= */
+
+/* Container Rounded Card Layout Styles */
+.stats-card-wrapper, .team-card-wrapper, .main-grid-wrapper {
+    background-color: #f5f5f7;
+    border-radius: 32px;
+    padding: 80px 50px;
+    margin-bottom: 30px;
+}
+
+/* --- Section 1: Counters --- */
+.premium-stats-section {
+    padding-top: 60px;
+    background-color: #ffffff;
+}
+
+.col-lg-2\.4 {
+    flex: 0 0 auto;
+    width: 20%;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: #555555;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 0 10px;
+}
+
+/* --- Section 2: Team Text Reveal --- */
+.premium-team-text-section {
+    background-color: #ffffff;
+}
+
+.team-mini-title, .grid-mini-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #111111;
+    margin-bottom: 25px;
+}
+
+.team-main-reveal {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111111;
+    letter-spacing: -1px;
+}
+
+.team-main-reveal .fade-text {
+    color: #b0b0b5; /* Smooth text fade effect as seen in screenshot */
+}
+
+/* --- Section 3: Bento Grid Gallery --- */
+.premium-grid-section {
+    background-color: #ffffff;
+    padding-bottom: 80px;
+}
+
+.grid-main-heading {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+	color: #111111;
+}
+
+.grid-desc-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.grid-desc-text .dark-span {
+    color: #111111;
+    font-weight: 500;
+}
+
+/* Bento Card Base Rules */
+.bento-card {
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.bg-white-card {
+    background-color: #ffffff;
+}
+
+/* Hover effect on Bento cards */
+.bento-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.04);
+}
+
+/* Image Specific Bento Styles */
+.img-card {
+    height: 280px;
+}
+
+.img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.img-overlay-brand {
+    position: absolute;
+    bottom: 25px;
+    left: 35px;
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* Text Content Boxes */
+.content-box-card {
+    min-height: 320px;
+}
+
+.bento-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #111111;
+    margin: 0;
+}
+
+.plus-icon {
+    font-size: 2rem;
+    font-weight: 400;
+    color: #111111;
+}
+
+.bento-paragraph {
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #222222;
+    margin: 0;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 991px) {
+    .col-lg-2\.4 {
+        width: 50%;
+    }
+    .stats-card-wrapper, .team-card-wrapper, .main-grid-wrapper {
+        padding: 40px 20px;
+    }
+    .stat-number { font-size: 2.5rem; }
+    .team-main-reveal { font-size: 2rem; }
+    .grid-main-heading { font-size: 1.8rem; }
+    .content-box-card { min-height: 250px; }
+}
+/*=========================================
+  CTA FOOTER HERO SECTION STYLING
+=========================================*/
+.cta-footer-hero {
+    position: relative;
+    width: 100%;
+    height: 90vh; /* Premium screen coverage */
+    min-height: 600px;
+    overflow: hidden;
+    /* Cinematic Background Image */
+    background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 60px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Dark subtle overlay for perfect text visibility */
+.cta-footer-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.75) 100%);
+    z-index: 1;
+}
+
+/* Dynamic Layering */
+.cta-top-bar, .cta-content-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+/* Top Branding Elements */
+.cta-logo {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.local-time-badge {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Typography & Layout fixes */
+.cta-content-wrapper {
+    padding-bottom: 40px;
+}
+
+.cta-heading {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Premium Dark Translucent Action Button */
+.book-call-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.book-call-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+}
+
+.time-availability {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Right Side Descriptive Paragraph */
+.cta-philosophy-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 400;
+    opacity: 0.85;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    padding-left: 20px;
+}
+
+
+/* Responsive optimization */
+@media (max-width: 991px) {
+    .cta-footer-hero {
+        height: auto;
+        padding: 60px 4%;
+    }
+    .cta-content-wrapper {
+        margin-top: 100px;
+    }
+    .cta-heading {
+        font-size: 2.8rem;
+    }
+    .cta-philosophy-text {
+        font-size: 1.1rem;
+        border-left: none;
+        padding-left: 0;
+        margin-top: 20px;
+    }
+}
+/*=========================================
+  1. CTA FOOTER HERO SECTION (FIXED)
+=========================================*/
+.cta-footer-hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; /* Isse content kabhi niche overlap nahi karega */
+    overflow: hidden;
+    
+    /* Solid Dark Abstract Colorful Wallpaper background */
+    background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Padding ko badha diya taaki layout ko breathing space mile */
+    padding: 100px 8%; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #0b0b0b; /* Fallback solid black background */
+}
+
+/* Dark gradient overlay taaki image aur footer ka link clean dikhe */
+.cta-footer-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 11, 11, 0.4) 0%, rgba(11, 11, 11, 0.95) 100%);
+    z-index: 1;
+}
+
+/* Content layer isolation */
+.cta-top-bar, .cta-content-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.cta-content-wrapper {
+    margin-top: 80px; /* Top bar se safety distance */
+}
+
+.cta-heading {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Translucent Action Button */
+.book-call-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.book-call-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+}
+
+.time-availability {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.5) !important; /* Text light kar diya visibility ke liye */
+}
+
+/* Right Side Descriptive Paragraph */
+.cta-philosophy-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #ffffff !important;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    padding-left: 20px;
+}
+
+
+/*==================================================
+  1. CTA FOOTER HERO SECTION (ANTI-CUTOFF STRUCTURE)
+==================================================*/
+.cta-footer-hero {
+    position: relative;
+    width: 100% !important;
+    display: block !important; /* Grid/Flex ke overlap ko rokne ke liye */
+    clear: both !important;    /* Pichle sections ke float ko break karne ke liye */
+    height: auto !important;   /* Kisi bhi fixed height restriction ko khatam karne ke liye */
+    min-height: 100vh;         /* Screen size ke mutabik auto expand hoga */
+    overflow: visible !important; /* Footer ko kabhi bhi cut nahi hone dega */
+    
+    /* Background setup */
+    background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #0b0b0b;
+    
+    padding: 120px 8% 80px 8% !important; /* Top aur Bottom par proper padding */
+}
+
+/* Dark alpha mask overlay */
+.cta-footer-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 11, 11, 0.4) 0%, rgba(11, 11, 11, 0.95) 100%);
+    z-index: 1;
+}
+
+/* Layer Isolation for Texts */
+.cta-top-bar, .cta-content-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.cta-content-wrapper {
+    margin-top: 100px;
+}
+
+.cta-heading {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    color: #ffffff;
+    margin: 0;
+}
+
+.book-call-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.book-call-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+}
+
+.time-availability {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.cta-philosophy-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #ffffff !important;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    padding-left: 20px;
+}
+
+/*==================================================
+  2. PREMIUM BLACK FOOTER (INDEPENDENT BLOCK)
+==================================================*/
+.premium-agency-footer {
+    position: relative !important;
+    display: block !important;
+    clear: both !important;
+    
+    /* Forceful Breakout out of any card container */
+    width: 100vw !important;
+    max-width: 100vw !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+    
+    /* Margin top-bottom resets */
+    margin-top: 50px !important;
+    margin-bottom: 0 !important;
+    border-radius: 0 !important; /* Agar koi border radius apply ho rahi ho to khatam */
+    
+    height: auto !important;
+    overflow: visible !important;
+    z-index: 9999 !important;
+    background-color: #0b0b0b !important;
+    color: #ffffff !important;
+    padding: 80px 6% 30px 6% !important; 
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.line-opacity {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.footer-headline {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: #ffffff;
+}
+
+.footer-address {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.footer-phone {
+    font-size: 1.3rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.footer-email {
+    font-size: 2rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.social-pill-btn {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: transparent;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.social-pill-btn:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+.footer-nav-list li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 500;
+    opacity: 0.8;
+    transition: all 0.3s;
+}
+
+.footer-nav-list li a:hover {
+    opacity: 1;
+    padding-left: 5px;
+}
+
+.giant-footer-branding {
+    font-size: 6.8rem;
+    font-weight: 800;
+    letter-spacing: -4px;
+    color: #ffffff;
+    margin: 0;
+    line-height: 0.9;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991px) {
+    .cta-footer-hero { padding: 80px 4% !important; }
+    .cta-heading { font-size: 2.8rem; }
+    .giant-footer-branding { font-size: 4rem; letter-spacing: -2px; text-align: left; margin-top: 40px;}
+    .premium-agency-footer { padding-top: 40px !important; }
+}
+/* --- Global Section Reset & Container --- */
+html {
+    scroll-behavior: smooth; /* Isse menu links par click karne se smooth scrolling hogi */
+}
+
+section {
+    padding: 100px 0;
+    background-color: #0c0c0c; /* Matches Dark Theme */
+    color: #ffffff;
+    font-family: sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.subtitle {
+    color: #ff3333; /* Red accent matching your design */
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ================= PORTFOLIO STYLING ================= */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.portfolio-item {
+    background-color: #141414;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid #222;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-10px);
+    border-color: #ff3333;
+}
+
+.portfolio-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.portfolio-info {
+    padding: 25px;
+}
+
+.portfolio-info h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.portfolio-info p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* ================= SHOP STYLING ================= */
+.shop-section {
+    background-color: #080808; /* Slightly darker alternative bg */
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.product-card {
+    background: #141414;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #1a1a1a;
+}
+
+.product-img {
+    position: relative;
+}
+
+.product-img img {
+    width: 100%;
+    display: block;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #ff3333;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+.product-details {
+    padding: 20px;
+    text-align: center;
+}
+
+.product-details h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 16px;
+    color: #ff3333;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.btn-shop {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid #ff3333;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-shop:hover {
+    background-color: #ff3333;
+}
+
+/* ================= CONTACT STYLING ================= */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.contact-info p {
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.contact-details .detail-item {
+    margin-bottom: 15px;
+}
+
+.contact-details strong {
+    color: #ff3333;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.contact-form {
+    background-color: #141414;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #222;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    background-color: #0c0c0c;
+    border: 1px solid #222;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    border-color: #ff3333;
+    outline: none;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff3333;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #cc2424;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Portfolio Img Container Block --- */
+.portfolio-img {
+    position: relative;
+    width: 100%;
+    height: 240px; /* Fixed height taake saare cards barabar rahein */
+    background-color: #1a1a1a; /* Placeholder dark color agar image load na ho */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image auto stretch ya crop hokar fit hojayegi */
+    transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover .portfolio-img img {
+    transform: scale(1.1); /* Zoom effect on hover */
+}
+
+/* --- Shop Img Container Block --- */
+.product-img {
+    position: relative;
+    width: 100%;
+    height: 280px; /* Uniform height for products */
+    background-color: #1a1a1a;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Sale Badge alignment fix */
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #ff3333;
+    color: #fff;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    z-index: 2; /* Taake image ke upar sahi se dikhe */
+}
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        
+        <!--========== NAVBAR START ==========-->
+        <nav class="navbar navbar-expand-lg pt-4">
+            <div class="container">
+                
+                <!-- Brand Logo -->
+                <a class="navbar-brand logo" href="#">ORISA</a>
+
+                <!-- Mobile Hamburger Menu Button -->
+                <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+               <!-- Nav Menu Links -->
+<div class="collapse navbar-collapse justify-content-center" id="menu">
+    <div class="glass-menu">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <!-- Home link standard top layout ya pure header section par scroll karega -->
+                <a href="#home" class="nav-link active">Home</a>
+            </li>
+            <li class="nav-item">
+                <!-- Page link ko aap portfolio ya kisi specific section se connect kar sakte hain -->
+                <a href="#portfolio" class="nav-link">Page</a>
+            </li>
+            <li class="nav-item">
+                <!-- Direct jump to Portfolio section -->
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+            </li>
+            <li class="nav-item">
+                <!-- Direct jump to Shop section -->
+                <a href="#shop" class="nav-link">Shop</a>
+            </li>
+           
+            <li class="nav-item">
+                <!-- Direct jump to Contact section -->
+                <a href="#contact" class="nav-link contact-btn">Contact</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+                <!-- Right Side Interactive Icons -->
+                <div class="right-icons">
+                    <i class="fa-solid fa-magnifying-glass" title="Search"></i>
+                    <i class="fa-regular fa-moon" title="Dark Mode"></i>
+                    <i class="fa-solid fa-grip" title="Menu Grid"></i>
+                </div>
+
+            </div>
+        </nav>
+        <!--========== NAVBAR END ==========-->
+
+        <!-- HERO BACKGROUND IMAGE -->
+        <div class="hero-image"></div>
+
+
+        <!-- HERO MAIN CONTENT -->
+       <section class="hero-section">
+    <!-- Flower Shaped Let's Talk Button -->
+    <a href="#contact" class="lets-talk-btn">
+        <div class="flower-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/>
+            </svg>
+            
+        </div>
+    </a>
+
+    <!-- Main Content -->
+    <div class="hero-content">
+        <span class="subtitle">B2B Marketing Agency</span>
+        <h1 class="main-heading">DESIGNING WITH<br>IMAGINATION,<br>DRIVEN BY PURPOSE.</h1>
+        
+        <div class="bottom-desc">
+            <p>We partner with brands to create digital design that drives conversions and commands attention.</p>
+        </div>
+    </div>
+</section>
+    </section>
+<!--========================= SOLUTIONS SECTION =========================-->
+<section class="solutions-section py-5">
+    <div class="container">
+        
+        <!-- Top Header Info -->
+        <div class="d-flex justify-content-between align-items-center mb-5 section-top">
+            <h5 class="solutions-title">OUR SOLUTIONS <i class="fa-solid fa-arrow-up-right ms-1"></i></h5>
+            <span class="since-text text-muted">Since 2012</span>
+        </div>
+
+        <div class="row g-5">
+            <!-- Left Side Interactive Big Image -->
+            <div class="col-lg-5">
+                <div class="main-image-wrapper">
+                    <img id="mainSolutionImg" src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=600" alt="Solution Preview" class="img-fluid active-img">
+                </div>
+                <div class="stats-counter mt-4">
+                    <h2 class="counter-num">3 8 +</h2>
+                    <p class="text-muted small text-uppercase tracking-wide">Completed projects</p>
+                </div>
+            </div>
+
+            <!-- Right Side Interactive List Links -->
+            <div class="col-lg-7 d-flex flex-column justify-content-center">
+                <div class="solutions-list">
+                    
+                    <!-- Item 1: UI/UX Design -->
+                    <div class="solution-item active" data-image="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=600">
+                        <div class="item-left">
+                            <span class="item-number">[01]</span>
+                            <h3 class="item-text">UI/UX Design</h3>
+                        </div>
+                        <div class="item-thumb">
+                            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=150" alt="thumb">
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Branding -->
+                    <div class="solution-item" data-image="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=600">
+                        <div class="item-left">
+                            <span class="item-number">[02]</span>
+                            <h3 class="item-text">Branding</h3>
+                        </div>
+                        <div class="item-thumb">
+                            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=600" alt="thumb">
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Development -->
+                    <div class="solution-item" data-image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600">
+                        <div class="item-left">
+                            <span class="item-number">[03]</span>
+                            <h3 class="item-text">Development</h3>
+                        </div>
+                        <div class="item-thumb">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=150" alt="thumb">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!--========================= STICKY PORTFOLIO SECTION =========================-->
+<section class="portfolio-sticky-section">
+    <div class="container">
+        <div class="row">
+            
+            <!-- LEFT SIDE: Sticky Content (Stays fixed on scroll) -->
+            <div class="col-lg-5">
+                <div class="sticky-left-content">
+                    <!-- Premium Icon Logo -->
+                    <div class="portfolio-mini-logo mb-4">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="10" height="10" rx="2" fill="#ff3b0a"/>
+                            <rect y="14" width="10" height="10" rx="2" fill="#ff3b0a"/>
+                            <rect x="14" y="7" width="10" height="10" rx="2" fill="#ff3b0a"/>
+                        </svg>
+                    </div>
+                    
+                    <h2 class="portfolio-main-title">Selected work<br>we're proud of</h2>
+                    <p class="portfolio-desc text-muted my-4">
+                        A curated selection of projects where strategy, creativity, and craftsmanship come together to build meaningful and enduring brand experiences.
+                    </p>
+                    
+                    <!-- Premium Rounded Action Button -->
+                    <a href="#" class="view-projects-btn">
+                        <span>View Latest Projects</span>
+                        <div class="btn-arrow">
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: Scrollable Images and Content -->
+            <div class="col-lg-7">
+                <div class="scrollable-right-content">
+                    
+                    <!-- Project 1 -->
+                    <div class="portfolio-project-card">
+                        <div class="project-img-box">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800" alt="Voidline Project">
+                        </div>
+                        <div class="project-info-meta">
+                            <h3 class="project-name">Voidline</h3>
+                            <div class="project-tags">
+                                <span class="tag-badge">Branding</span>
+                                <span class="tag-badge">Web Design</span>
+                            </div>
+                        </div>
+                        <p class="project-brief-text text-muted">3D animation & functional branding direction.</p>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="portfolio-project-card">
+                        <div class="project-img-box">
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800" alt="Noirform Project">
+                        </div>
+                        <div class="project-info-meta">
+                            <h3 class="project-name">Noirform</h3>
+                            <div class="project-tags">
+                                <span class="tag-badge">Branding</span>
+                                <span class="tag-badge">Web Design</span>
+                                <span class="tag-badge">Web Development</span>
+                            </div>
+                        </div>
+                        <p class="project-brief-text text-muted">Brand art direction & premium visual identity.</p>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="portfolio-project-card">
+                        <div class="project-img-box">
+                            <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=800" alt="Future Craft Project">
+                        </div>
+                        <div class="project-info-meta">
+                            <h3 class="project-name">Future Craft</h3>
+                            <div class="project-tags">
+                                <span class="tag-badge">UI/UX Design</span>
+                                <span class="tag-badge">Web Development</span>
+                            </div>
+                        </div>
+                        <p class="project-brief-text text-muted">UX research and digital product infrastructure.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- =======================================================
+     SECTION 1: GRID GALLERY & INFO LAYOUT (Screenshot 244/245)
+======================================================= -->
+<section class="premium-grid-section">
+    <div class="container main-grid-wrapper">
+        
+        <!-- Top Heading Info Grid -->
+        <div class="row mb-5">
+            <div class="col-lg-7">
+                <h5 class="grid-mini-title">WHY CHOOSE US <i class="fa-solid fa-arrow-up-right ms-1"></i></h5>
+                <h2 class="grid-main-heading">Delivering measurable results through a strong balance of design excellence and functional performance.</h2>
+            </div>
+            <div class="col-lg-5 d-flex flex-column justify-content-end align-items-start mt-4 mt-lg-0">
+                <p class="grid-desc-text text-muted">
+                    Orisa™ goes beyond aesthetics—bringing clarity through <span class="dark-span">motion, flexible structure, and practical tools</span> that help you move faster without defining your identity.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bento Grid Core Content -->
+        <div class="row g-4">
+            
+            <!-- Left Side Two Vertical Images -->
+            <div class="col-lg-4 d-flex flex-column gap-4">
+                <div class="bento-card img-card">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600" alt="Orisa Girl Feature">
+                    <div class="img-overlay-brand">Orisa</div>
+                </div>
+                <div class="bento-card img-card">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600" alt="VR Cyber Concept">
+                </div>
+            </div>
+
+            <!-- Center Content Cards Stacked -->
+            <div class="col-lg-4 d-flex flex-column gap-4">
+                <div class="bento-card p-4 d-flex justify-content-between align-items-center bg-white-card mini-stat">
+                    <h3 class="bento-num">1.8M</h3>
+                    <span class="plus-icon">+</span>
+                </div>
+                <div class="bento-card p-5 bg-white-card flex-grow-1 d-flex flex-column justify-content-between content-box-card">
+                    <div class="text-end text-muted small tracking-wide font-weight-bold">Active<br>live cases</div>
+                    <div>
+                        <div class="brand-geometric-icon mb-4">
+                            <i class="fa-solid fa-shapes fa-2xl text-dark"></i>
+                        </div>
+                        <p class="bento-paragraph">We always provide people a complete solution upon focused of any business</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content Cards Stacked -->
+            <div class="col-lg-4 d-flex flex-column gap-4">
+                <div class="bento-card p-5 bg-white-card flex-grow-1 d-flex flex-column justify-content-between content-box-card">
+                    <div class="text-end text-muted small tracking-wide font-weight-bold">Trusted<br>Partners</div>
+                    <div>
+                        <div class="brand-geometric-icon mb-4">
+                            <i class="fa-solid fa-cubes fa-2xl text-dark"></i>
+                        </div>
+                        <p class="bento-paragraph">Because sometimes the best design is the one you don't have to think about.</p>
+                    </div>
+                </div>
+                <div class="bento-card p-4 d-flex justify-content-between align-items-center bg-white-card mini-stat">
+                    <h3 class="bento-num">16K</h3>
+                    <span class="plus-icon">+</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- =======================================================
+     SECTION 3: COUNTER NUMBERS (Screenshot 246 Center)
+======================================================= -->
+<section class="premium-stats-section">
+    <div class="container stats-card-wrapper">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-4 col-lg-2.4 stats-col">
+                <h2 class="stat-number">1 0 K+</h2>
+                <p class="stat-label">Years of Creative Practice</p>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2.4 stats-col">
+                <h2 class="stat-number">5 0 K+</h2>
+                <p class="stat-label">Projects Carefully Crafted</p>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2.4 stats-col">
+                <h2 class="stat-number">1 6 K+</h2>
+                <p class="stat-label">Brands Collaborated With</p>
+            </div>
+            <div class="col-6 col-md-6 col-lg-2.4 stats-col">
+                <h2 class="stat-number">2 0 M+</h2>
+                <p class="stat-label">Total Funding Supported</p>
+            </div>
+            <div class="col-6 col-md-6 col-lg-2.4 stats-col">
+                <h2 class="stat-number">9 8 %</h2>
+                <p class="stat-label">Client satisfaction rate</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!--========================= CTA FOOTER HERO SECTION =========================-->
+<section class="cta-footer-hero">
+    
+    <!-- Top Meta Bar (Logo & Local Time) -->
+    <div class="cta-top-bar d-flex justify-content-between align-items-center">
+        <div class="cta-logo">
+            <i class="fa-solid fa-cube me-2"></i>Orisa
+        </div>
+        <div class="local-time-badge">
+            Local time: <span id="cta-clock">12:30</span>
+        </div>
+    </div>
+
+    <!-- Main Content Grid Layout -->
+    <div class="container h-100 d-flex align-items-end cta-content-wrapper">
+        <div class="row w-100 justify-content-between align-items-end g-4">
+            
+            <!-- Left Side Action Area -->
+            <div class="col-lg-6">
+                <h2 class="cta-heading">Let's Create<br>Meaning Together</h2>
+                
+                <div class="cta-action-row mt-4 d-flex align-items-center gap-4 flex-wrap">
+                    <a href="#" class="book-call-btn">
+                        Book A Call Now <i class="fa-solid fa-arrow-up-right ms-2"></i>
+                    </a>
+                    <span class="time-availability text-muted">[ From 8:00 To 16:30 ]</span>
+                </div>
+            </div>
+
+            <!-- Right Side Philosophy Paragraph -->
+            <div class="col-lg-5 col-xl-4">
+                <p class="cta-philosophy-text text-light">
+                    A creative studio crafting bold, user-focused digital experiences. At Orisa, we blend strategy, design, and innovation to help brands stand out and grow.
+                </p>
+            </div>
+
+        </div>
+    </div>
+	</section>
+	<!-- ================= PORTFOLIO SECTION ================= -->
+
+        <!-- ================= PORTFOLIO SECTION ================= -->
+<section id="portfolio" class="portfolio-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="subtitle">Our Work</span>
+            <h2 class="section-title">Latest Creative Projects</h2>
+        </div>
+        
+        <div class="portfolio-grid">
+            <!-- Project 1 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img">
+                    <!-- Reliable Unsplash Image link -->
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Digital Brand Identity">
+                </div>
+                <div class="portfolio-info">
+                    <h3>Digital Brand Identity</h3>
+                    <p>Web Design / Creative</p>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img">
+                    <!-- Reliable Unsplash Image link -->
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" alt="UI/UX Modernization">
+                </div>
+                <div class="portfolio-info">
+                    <h3>UI/UX Modernization</h3>
+                    <p>Development / App</p>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img">
+                    <!-- Reliable Unsplash Image link -->
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="B2B Marketing Campaign">
+                </div>
+                <div class="portfolio-info">
+                    <h3>B2B Marketing Campaign</h3>
+                    <p>Strategy / Marketing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SHOP SECTION (PRODUCTS) ================= -->
+<section id="shop" class="shop-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="subtitle">Our Shop</span>
+            <h2 class="section-title">Explore Digital Products</h2>
+        </div>
+        
+        <div class="shop-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Reliable Unsplash Image link -->
+                    <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=500&q=80" alt="Premium UI Kit">
+                    <span class="badge">Sale</span>
+                </div>
+                <div class="product-details">
+                    <h3>Premium UI Kit</h3>
+                    <div class="price">$49.00</div>
+                    <a href="#" class="btn-shop">Add to Cart</a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Reliable Unsplash Image link -->
+                    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=500&q=80" alt="E-Commerce Template">
+                </div>
+                <div class="product-details">
+                    <h3>E-Commerce Template</h3>
+                    <div class="price">$79.00</div>
+                    <a href="#" class="btn-shop">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+       
+
+
+
+<!-- ================= CONTACT SECTION ================= -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <span class="subtitle">Get In Touch</span>
+                <h2 class="section-title">Let’s Start a Project Together</h2>
+                <p>Have an amazing idea? Let's turn it into reality. Fill out the form or reach out via email.</p>
+                
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <strong>Email:</strong>
+                        <span>hello@orisa.com</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Office:</strong>
+                        <span>Downtown Agency Block, NY</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form-container">
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Tell us about your project..." rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!--========================= PREMIUM BLACK FOOTER =========================-->
+<footer class="premium-agency-footer">
+    <div class="container-fluid px-md-5">
+        
+        <!-- Top Footer Row: Intro & Contact Info -->
+        <div class="row pt-5 pb-5 border-bottom border-secondary-subtle line-opacity">
+            <!-- Left: Logo + Dynamic Headline + Address -->
+            <div class="col-lg-6 d-flex align-items-start gap-3 flex-column flex-sm-row">
+                <div class="footer-brand-cube mb-3 mb-sm-0">
+                    <i class="fa-solid fa-cube fa-2xl text-light"></i>
+                </div>
+                <div>
+                    <h2 class="footer-headline">Let's Shape<br>Your Next Idea</h2>
+                    <p class="footer-address text-muted mt-3">
+                        205 North Michigan Avenue, Suite 810<br>Chicago, 60601, USA
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Right: Big Email, Phone & Social Badges -->
+            <div class="col-lg-6 text-lg-end mt-4 mt-lg-0">
+                <div class="footer-contact-info mb-4">
+                    <a href="tel:+12125557398" class="d-block footer-phone">(212) 555-7398</a>
+                    <a href="mailto:hello@orisa.studio" class="footer-email">hello@orisa.studio</a>
+                </div>
+                
+                <!-- Social Media Pill Tags -->
+                <div class="footer-social-grid d-flex gap-2 flex-wrap justify-content-lg-end">
+                    <a href="#" class="social-pill-btn">Twitter <i class="fa-solid fa-arrow-up-right"></i></a>
+                    <a href="#" class="social-pill-btn">Facebook <i class="fa-solid fa-arrow-up-right"></i></a>
+                    <a href="#" class="social-pill-btn">Instagram <i class="fa-solid fa-arrow-up-right"></i></a>
+                    <a href="#" class="social-pill-btn">Linkedin <i class="fa-solid fa-arrow-up-right"></i></a>
+                    <a href="#" class="social-pill-btn">Behance <i class="fa-solid fa-arrow-up-right"></i></a>
+                    <a href="#" class="social-pill-btn">Dribbble <i class="fa-solid fa-arrow-up-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle Footer Row: Links & Big Typography Branding -->
+        <div class="row align-items-end middle-footer-spacing py-5">
+            <!-- Navigation Columns -->
+            <div class="col-lg-5">
+                <span class="nav-super-title text-muted d-block mb-4">NAVIGATION</span>
+                <div class="row">
+                    <div class="col-6">
+                        <ul class="footer-nav-list list-unstyled">
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Works</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6">
+                        <ul class="footer-nav-list list-unstyled">
+                            <li><a href="#">Shop</a></li>
+                            <li><a href="#">Pricing</a></li>
+                            <li><a href="#">Cart</a></li>
+                            <li><a href="#">Checkout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Giant Absolute Branding Text -->
+            <div class="col-lg-7 text-lg-end mt-5 mt-lg-0">
+                <h1 class="giant-footer-branding">Orisa sTudio<sup>®</sup></h1>
+            </div>
+        </div>
+
+        <!-- Bottom Footer Row: Legal & Capability Tags -->
+        <div class="row pt-4 pb-3 footer-bottom-meta align-items-center text-muted">
+            <div class="col-md-3 text-center text-md-start mb-3 mb-md-0">
+                <span>Orisa © 2026</span>
+            </div>
+            <div class="col-md-7 mb-3 mb-md-0">
+                <div class="footer-capabilities-ticker d-flex justify-content-center gap-3 flex-wrap">
+                    <span class="ticker-item">Web Development <i class="fa-solid fa-arrow-up-right ms-1"></i></span>
+                    <span class="ticker-dot">•</span>
+                    <span class="ticker-item">Motion Graphics <i class="fa-solid fa-arrow-up-right ms-1"></i></span>
+                    <span class="ticker-dot">•</span>
+                    <span class="ticker-item">Brand Strategy <i class="fa-solid fa-arrow-up-right ms-1"></i></span>
+                    <span class="ticker-dot">•</span>
+                    <span class="ticker-item">Product Design <i class="fa-solid fa-arrow-up-right ms-1"></i></span>
+                </div>
+            </div>
+            <div class="col-md-2 text-center text-md-end">
+                <span>[ Since 2018 ]</span>
+            </div>
+        </div>
+
+    </div>
+	
+</footer>
+</section>
+    <!-- Bootstrap 5 JS Bundle (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
